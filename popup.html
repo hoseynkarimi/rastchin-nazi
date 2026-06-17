@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>راست‌چین فارسی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      width: 300px;
+      padding: 16px;
+      font-family: 'Vazirmatn', sans-serif;
+      background: #1e1e2e;
+      color: #cdd6f4;
+      direction: rtl;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .header h1 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #cba6f7;
+    }
+    .section {
+      margin-bottom: 16px;
+    }
+    .section-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 40px;
+      height: 22px;
+    }
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background: #45475a;
+      border-radius: 22px;
+      transition: 0.3s;
+    }
+    .slider::before {
+      content: "";
+      position: absolute;
+      height: 16px;
+      width: 16px;
+      right: 3px;
+      bottom: 3px;
+      background: #cdd6f4;
+      border-radius: 50%;
+      transition: 0.3s;
+    }
+    input:checked + .slider {
+      background: #a6e3a1;
+    }
+    input:checked + .slider::before {
+      transform: translateX(-18px);
+    }
+    select {
+      width: 100%;
+      padding: 8px 10px;
+      font-family: 'Vazirmatn', sans-serif;
+      font-size: 13px;
+      background: #313244;
+      color: #cdd6f4;
+      border: 1px solid #45475a;
+      border-radius: 8px;
+      outline: none;
+      cursor: pointer;
+    }
+    select:focus {
+      border-color: #cba6f7;
+    }
+    .checkbox-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .checkbox-item input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: #cba6f7;
+      cursor: pointer;
+    }
+    .footer {
+      border-top: 1px solid #313244;
+      padding-top: 12px;
+      text-align: center;
+      font-size: 11px;
+      color: #6c7086;
+    }
+    .badge {
+      font-size: 11px;
+      background: #313244;
+      padding: 2px 8px;
+      border-radius: 10px;
+      color: #a6adc8;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>راست‌چین فارسی</h1>
+    <span class="badge">فعال</span>
+  </div>
+
+  <div class="section">
+    <div class="section-label">
+      <span>فعال/غیرفعال</span>
+      <label class="switch">
+        <input type="checkbox" id="enabled" checked />
+        <span class="slider"></span>
+      </label>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label"><span>فونت</span></div>
+    <select id="font">
+      <option value="Vazirmatn">وزیرمتن (Vazirmatn)</option>
+      <option value="Vazirmatn FD">وزیرمتن ارقام فارسی (Vazirmatn FD)</option>
+      <option value="Noto Naskh Arabic">Noto Naskh Arabic</option>
+      <option value="IRANSans">ایران سنس (IRANSans)</option>
+      <option value="IRANYekan">ایران یکان (IRANYekan)</option>
+    </select>
+  </div>
+
+  <div class="section">
+    <div class="section-label"><span>تنظیمات</span></div>
+    <div class="checkbox-group">
+      <label class="checkbox-item">
+        <input type="checkbox" id="fixDirection" checked />
+        راست‌چین کردن جهت متن
+      </label>
+      <label class="checkbox-item">
+        <input type="checkbox" id="applyFont" checked />
+        اعمال فونت روی متن‌های فارسی
+      </label>
+    </div>
+  </div>
+
+  <div class="footer">
+    راست‌چین فارسی v1.0
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
